@@ -24,7 +24,7 @@ kite group list --all --json      # include classic groups
 kite group describe orders --json
 ```
 
-The list queries every known broker, warning if only partial results are available. Describe supports consumer-protocol and classic groups. Current source shows one row per assigned or committed partition with group, topic, partition, committed offset, end, lag, member ID, and client ID. In v0.5.0, classic groups show committed offsets only, without member/client IDs. A terminal gets an aligned table; a pipe gets headerless TSV, or JSON Lines with `--json`. Missing commits, end offsets, and lag are `-` in TSV and `null` in JSON. An unassigned row has empty member/client IDs in JSON.
+The list queries every known broker, warning if only partial results are available. Describe supports consumer-protocol and classic groups. It shows one row per assigned or committed partition with group, topic, partition, committed offset, end, lag, member ID, and client ID. Before v0.5.1, classic groups showed committed offsets only, without member/client IDs. A terminal gets an aligned table; a pipe gets headerless TSV, or JSON Lines with `--json`. Missing commits, end offsets, and lag are `-` in TSV and `null` in JSON. An unassigned row has empty member/client IDs in JSON.
 
 Lag is a snapshot measured against the **high watermark**, not the read-committed last stable offset. Negative lag after truncation is clamped to zero. A deleted topic may leave committed offsets but no end or lag. Depending on ACLs, kite may warn and skip an assigned classic-group topic, and Kafka can silently omit denied committed-offset rows for an inactive group. Neither command changes offsets.
 

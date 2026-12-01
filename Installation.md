@@ -5,7 +5,7 @@ Prebuilt binaries are available for Linux x86_64/aarch64 and macOS x86_64/arm64.
 ```sh
 curl -fsSL https://raw.githubusercontent.com/addisonhuddy/kite/main/install.sh | sh
 # Install a specific release without writing to /usr/local/bin:
-curl -fsSL https://raw.githubusercontent.com/addisonhuddy/kite/main/install.sh | sh -s -- --bin-dir "$HOME/.local/bin" --version v0.5.0
+curl -fsSL https://raw.githubusercontent.com/addisonhuddy/kite/main/install.sh | sh -s -- --bin-dir "$HOME/.local/bin" --version v0.5.1
 kite --version
 ```
 
@@ -16,7 +16,7 @@ kite --version
 
 Add the destination to `PATH` if it isn't already there. The installer uses `sudo` only if it needs permission to write there. You can also download the appropriate binary and checksum from [Releases](https://github.com/addisonhuddy/kite/releases).
 
-`kite update` checks for the latest release and is a no-op if already current. `kite update v0.5.0` targets a specific release. It runs the installer to replace the running binary in its current directory; it needs `/bin/sh` and either curl or wget.
+`kite update` checks for the latest release and is a no-op if already current. `kite update v0.5.1` targets a specific release. It runs the installer to replace the running binary in its current directory; it needs `/bin/sh` and either curl or wget.
 
 ## Build from source
 

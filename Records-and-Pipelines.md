@@ -63,7 +63,7 @@ TAB and newline separators are not escaped; null and empty fields aren't always 
 {"topic":"events","partition":1,"offset":8,"timestamp":1789579403025,"key_b64":"AP+A","headers":[{"key":"trace","value_b64":"gA=="}],"value_b64":"AYD+/w=="}
 ```
 
-UTF-8 bytes become strings; invalid UTF-8 uses sibling fields with standard padded Base64: `key_b64` or `value_b64`, including on header entries. Current source preserves the distinction between tombstones and empty values; this fix is newer than v0.5.0. JSON payloads in Kafka are still bytes: to parse a string value containing JSON, use a tool such as `jq '.value | fromjson'`.
+UTF-8 bytes become strings; invalid UTF-8 uses sibling fields with standard padded Base64: `key_b64` or `value_b64`, including on header entries. Since v0.5.1, kite preserves the distinction between tombstones and empty values. JSON payloads in Kafka are still bytes: to parse a string value containing JSON, use a tool such as `jq '.value | fromjson'`.
 
 `kite produce --json` accepts the same shape; only `value` or `value_b64` is required. A JSON string is sent as decoded bytes; an object, array, number, or Boolean is sent as its original JSON text. A null value is a tombstone. Headers may be an object or an array of entries; use the array to preserve duplicate names or represent binary names/values. A consume-to-produce pipe doesn't preserve source partition, offset, timestamp, or inter-partition ordering. An invalid record stops produce: without a transaction, valid earlier records may already be written; with a transaction, the input is aborted instead.
 
