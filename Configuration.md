@@ -14,7 +14,7 @@ A file isn't needed if a flag or the environment supplies the brokers and no nam
 
 **Flags → selected cluster settings → environment → YAML base/defaults or properties file → built-in defaults.**
 
-A selected cluster can supply its own `bootstrap.servers`, overriding ambient `BOOTSTRAP_SERVERS`. Environment variables still fill in keys the selected cluster doesn't set. Pass `-v` on a broker command to see configuration origins; passwords are redacted.
+A selected cluster can supply its own `bootstrap.servers`, overriding ambient `BOOTSTRAP_SERVERS`. Environment variables still fill in keys the selected cluster doesn't set. Pass `-v` on a broker command to see configuration origins; passwords are redacted. Since v0.5.2, the verbose trace lists the selected cluster alongside the other configuration sources in precedence order.
 
 | Property | Environment variable | Default |
 | --- | --- | --- |

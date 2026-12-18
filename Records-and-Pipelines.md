@@ -16,6 +16,8 @@ Produce sends summaries and diagnostics to stderr, not stdout. If the topic is m
 
 Produce batches records and uses broker deduplication for retries by default. Idempotence isn't end-to-end exactly-once processing. With `--txn ID`, EOF commits the input as one transaction; malformed input, failures, or an interrupt before commit trigger abort. If commit was sent but cannot be confirmed on interruption, kite reports an unknown result and exits 130 rather than trying to abort. Transactions require `enable.idempotence=true` and broker-side `transaction.partition.verification.enable=true`.
 
+Since v0.5.2, the average produce acknowledgement latency excludes idle time spent waiting for more stdin input.
+
 ## Consume records
 
 ```sh
@@ -66,6 +68,8 @@ TAB and newline separators are not escaped; null and empty fields aren't always 
 UTF-8 bytes become strings; invalid UTF-8 uses sibling fields with standard padded Base64: `key_b64` or `value_b64`, including on header entries. Since v0.5.1, kite preserves the distinction between tombstones and empty values. JSON payloads in Kafka are still bytes: to parse a string value containing JSON, use a tool such as `jq '.value | fromjson'`.
 
 `kite produce --json` accepts the same shape; only `value` or `value_b64` is required. A JSON string is sent as decoded bytes; an object, array, number, or Boolean is sent as its original JSON text. A null value is a tombstone. Headers may be an object or an array of entries; use the array to preserve duplicate names or represent binary names/values. A consume-to-produce pipe doesn't preserve source partition, offset, timestamp, or inter-partition ordering. An invalid record stops produce: without a transaction, valid earlier records may already be written; with a transaction, the input is aborted instead.
+
+Since v0.5.2, `kite produce --json` warns about unknown envelope fields. To send the entire input line as the record value, use `--format value` instead.
 
 ## Schema Registry
 

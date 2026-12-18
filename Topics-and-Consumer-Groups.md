@@ -14,7 +14,7 @@ kite topic update --unset retention.ms events
 kite topic delete -y --if-exists old-a old-b
 ```
 
-Bare `kite topic` lists topics. JSON rows have `name`, `partitions`, `replication_factor`, and `internal`. Partition count can grow but not shrink; topic update does not change the replication factor. Delete permanently removes records. Without an accessible confirmation terminal, delete requires `-y` / `--yes`.
+Bare `kite topic` lists topics. JSON rows have `name`, `partitions`, `replication_factor`, and `internal`. Partition count can grow but not shrink; topic update does not change the replication factor. Delete permanently removes records. Since v0.5.2, the confirmation prompt shows the active cluster and bootstrap brokers. Without an accessible confirmation terminal, delete requires `-y` / `--yes`.
 
 ## Inspect groups and lag
 
@@ -25,6 +25,8 @@ kite group describe orders --json
 ```
 
 The list queries every known broker, warning if only partial results are available. Describe supports consumer-protocol and classic groups. It shows one row per assigned or committed partition with group, topic, partition, committed offset, end, lag, member ID, and client ID. Before v0.5.1, classic groups showed committed offsets only, without member/client IDs. A terminal gets an aligned table; a pipe gets headerless TSV, or JSON Lines with `--json`. Missing commits, end offsets, and lag are `-` in TSV and `null` in JSON. An unassigned row has empty member/client IDs in JSON.
+
+Since v0.5.2, `group describe` adapts to terminal width to keep lag visible, switching to a vertical layout if the essential columns don't fit.
 
 Lag is a snapshot measured against the **high watermark**, not the read-committed last stable offset. Negative lag after truncation is clamped to zero. A deleted topic may leave committed offsets but no end or lag. Depending on ACLs, kite may warn and skip an assigned classic-group topic, and Kafka can silently omit denied committed-offset rows for an inactive group. Neither command changes offsets.
 
@@ -40,4 +42,4 @@ kite consume -g orders -B -n 100 --idle 3s events
 
 Use the same isolation mode across members. A read-uncommitted member can commit past records still hidden from read-committed members. To replay with different isolation, use a new group and `-B`; an existing group resumes at its commit.
 
-Idle timing excludes joining and the initial position-resolution pass; an empty assignment can still idle out. Drain stdout within the broker session timeout (45 seconds by default) or the broker can expire the member. Bounded recovery can fail with a replay warning if a member, partition leader, or pending commit doesn't recover in time. `--follow` allows ongoing recovery attempts; fetching pauses behind a failed commit while heartbeats and commit retries continue. See [Group consume internals](https://github.com/addisonhuddy/kite/wiki/Code-Paths#group-consume) for how these paths interact.
+Idle timing starts at the first successful assignment heartbeat; an empty assignment can still idle out. Since v0.5.2, group fetches respect the idle deadline, and records that arrive after it aren't printed or committed. Drain stdout within the broker session timeout (45 seconds by default) or the broker can expire the member. Bounded recovery can fail with a replay warning if a member, partition leader, or pending commit doesn't recover in time. `--follow` allows ongoing recovery attempts; fetching pauses behind a failed commit while heartbeats and commit retries continue. See [Group consume internals](https://github.com/addisonhuddy/kite/wiki/Code-Paths#group-consume) for how these paths interact.
