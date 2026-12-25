@@ -45,10 +45,14 @@ For multiple Docker brokers, configure an internal listener with container hostn
 | Authentication or TLS fails | Check the security protocol, SASL mechanism, credentials, and CA bundle. `KITE_DEBUG=1` adds TLS diagnostics. |
 | Topic creation or read/write is denied | Check topic ACLs and broker policy. Create the topic explicitly if necessary. |
 | An oversized record or batch is rejected | Check the record size and topic/broker message limits. Smaller input records or batches may be needed. |
-| Explicit offset is out of range | Use the printed log start and high watermark (and last stable offset for read-committed) or choose `-B`. |
-| Consume waits or returns no records | Default starts at latest. Use `-B` for retained records; an open transaction can still hide them. Pair `-n` with `--idle`. |
+| Explicit offset is out of range | Use the printed log start and high watermark (and last stable offset for read-committed) or choose `-o start`. |
+| Consume waits or returns no records | Default starts at latest. Use `-o start` for retained records; an open transaction can still hide them. Pair `-n` with `--idle`. |
 | Group output replays after restart | Confirm stdout drains within the session timeout; a flush is not downstream processing. See [group commits](https://github.com/addisonhuddy/kite/wiki/Topics-and-Consumer-Groups#join-a-consumer-group). |
 | `jq` is unavailable | Install it separately or remove it from the pipeline; kite doesn't require it. |
+
+## Upgrade to kite 0.6
+
+Prefer `-o start` to `-B` / `--from-beginning`, `--format json` to `--json`, `--format csv` to `--csv`, and `--idle` to `-t`. The old spellings still work. Run `kite <command> --help` for Core and Advanced/Protocol options, or `kite <command> <action> --help` for an action such as `kite topic create --help`.
 
 ## Upgrade from kite 0.1
 

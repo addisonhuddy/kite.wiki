@@ -53,10 +53,10 @@ clusters:
 Cluster selection is separate from settings precedence: **`@NAME` → `KITE_TARGET` → saved current cluster → YAML `default:`**. Unknown explicit names are errors. A stale saved choice is ignored with a warning. Names use letters, digits, underscores, and hyphens.
 
 ```sh
-kite cluster list --json     # inspect names and effective cluster, no broker connection
+kite cluster list --format json  # inspect names and effective cluster, no broker connection
 kite cluster                # picker with terminal stdin and stderr; otherwise lists
 kite cluster set prod        # save the current cluster
-kite consume @dev -B -n 5 --idle 3s events  # override for one command
+kite consume @dev -o start -n 5 --idle 3s events  # override for one command
 kite cluster init            # add a cluster, then make it current
 ```
 

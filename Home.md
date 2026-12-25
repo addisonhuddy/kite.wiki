@@ -2,6 +2,8 @@
 
 New to kite? Start with the [README quickstart](https://github.com/addisonhuddy/kite#quickstart). For the flags your installed version supports, run `kite --help` or `kite <command> --help`.
 
+New in v0.6.0: `tail`, `peek`, and `replay`; unified offset and format flags; and [live consume status, terminal keys, and the partition heatstrip](https://github.com/addisonhuddy/kite/wiki/Records-and-Pipelines#live-terminal-display).
+
 | If you want to… | Read |
 | --- | --- |
 | Install, update, or enable completions | [Installation](https://github.com/addisonhuddy/kite/wiki/Installation) |
